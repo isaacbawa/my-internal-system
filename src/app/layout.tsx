@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: 'Internal Newsroom System',
   metadataBase: new URL(
     process.env.VERCEL_URL
-      ? `https://{process.env.VERCEL_URL}`
+      ? `https://${process.env.VERCEL_URL}`
       : `http://localhost:${env.PORT}`
   ),
 };
