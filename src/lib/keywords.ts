@@ -1,0 +1,17 @@
+export const STRATEGIC_KEYWORDS = [
+  'coup',
+  'imf',
+  'debt',
+  'oil',
+  'sanctions',
+  'ecowas',
+  'election',
+  'military',
+  'protest',
+  'unrest',
+  'geopolitics',
+  'sovereign default',
+  'central bank',
+  'inflation',
+  'trade deal',
+];
