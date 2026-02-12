@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { db } from '@/lib/db';
-import { scripts } from '@/lib/db/schema';
+import { scripts, type Script } from '@/lib/db/schema';
 import { scriptSchema } from '@/lib/validators';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
@@ -14,7 +14,12 @@ export async function getScripts() {
     });
     return { scripts: allScripts };
   } catch (error) {
-    return { error: 'Failed to fetch scripts.' };
+    console.warn(`[Mock Data] Database query for scripts failed. Serving mock data. Error: ${error}`);
+    const mockScripts: Script[] = [
+        { id: 1, title: 'Welcome to NewsDesk', content: 'This is a sample script. Your real scripts will be loaded from the database once it is connected and migrated successfully.', createdAt: new Date(), updatedAt: new Date() },
+        { id: 2, title: 'Teleprompter Guide', content: 'You can use **bolded text** for emphasis. \n\nUse double line breaks for pauses in the script.', createdAt: new Date(), updatedAt: new Date() },
+    ];
+    return { scripts: mockScripts };
   }
 }
 

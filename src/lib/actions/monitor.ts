@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { db } from '@/lib/db';
-import { rssFeeds, feedItems } from '@/lib/db/schema';
+import { rssFeeds, feedItems, type RssFeed, type FeedItem } from '@/lib/db/schema';
 import { rssFeedSchema } from '@/lib/validators';
 import { and, eq, desc, inArray } from 'drizzle-orm';
 import { z } from 'zod';
@@ -15,7 +15,12 @@ export async function getFeeds() {
     const feeds = await db.query.rssFeeds.findMany();
     return { feeds };
   } catch (error) {
-    return { error: 'Failed to fetch feeds.' };
+    console.warn(`[Mock Data] Database query for RSS feeds failed. Serving mock data. Error: ${error}`);
+    const mockFeeds: RssFeed[] = [
+        { id: 1, name: 'Mock Tech News', url: '#', createdAt: new Date() },
+        { id: 2, name: 'Mock World Report', url: '#', createdAt: new Date() }
+    ];
+    return { feeds: mockFeeds };
   }
 }
 
@@ -30,7 +35,14 @@ export async function getFeedItems() {
     });
     return { items };
   } catch (error) {
-    return { error: 'Failed to fetch feed items.' };
+    console.warn(`[Mock Data] Database query for feed items failed. Serving mock data. Error: ${error}`);
+    const mockFeed1: RssFeed = { id: 1, name: 'Mock Tech News', url: '#', createdAt: new Date() };
+    const mockFeed2: RssFeed = { id: 2, name: 'Mock World Report', url: '#', createdAt: new Date() };
+    const mockItems: (FeedItem & { feed: RssFeed | null })[] = [
+        { id: 1, feedId: 1, title: 'AI Breakthrough Announced', link: '#1', publishedAt: new Date(), content: 'This is mock content about an AI breakthrough.', matchedKeywords: ['technology'], summary: 'AI progress.', briefing: null, relevanceLevel: 'Medium', createdAt: new Date(), feed: mockFeed1 },
+        { id: 2, feedId: 2, title: 'Global Trade Deal Signed', link: '#2', publishedAt: new Date(Date.now() - 3600_000), content: 'Mock content about a trade deal.', matchedKeywords: ['trade deal', 'geopolitics'], summary: 'New trade deal.', briefing: null, relevanceLevel: 'High', createdAt: new Date(), feed: mockFeed2 },
+    ];
+    return { items: mockItems };
   }
 }
 
